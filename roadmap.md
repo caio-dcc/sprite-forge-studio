@@ -1,5 +1,40 @@
 # Roadmap — Sprite Forge Studio (Electron)
 
+## Pipeline 2D Isométrico Tático (Sprite Forge)
+
+Nova aba "Sprite Forge" (padrão ao abrir o app) implementa o fluxo completo
+Gemini -> Sprite Forge Studio -> Chaotic Rift:
+
+- **Motor RGBA** (`src/renderer/src/utils/rgbaProcessor.ts`): fatiamento em
+  grade (`cols × rows`, padrão `6×4`) ou detecção automática de ilhas
+  (connected components/BFS); flood-fill externo a partir das bordas (não
+  invade buracos internos), chroma key global opcional, despeckle/zero-halo +
+  alpha snapping binário, contorno 1px opcional, downscale pixel-perfect e
+  normalização por célula com baseline de pés (`foot_median` ou
+  `bbox_center`) + offset manual por frame.
+- **Motor de timing** (`src/renderer/src/utils/timingEngine.ts` +
+  `src/renderer/src/data/presets.ts`): clock 24/30/60 FPS quantizado por
+  ticks, 8 presets de jogo, 12 classes RPG e 4 fatores de arma com
+  recálculo automático respeitando frames `locked`.
+- **Workspace** (`src/renderer/src/components/forge/`): ficha do asset +
+  fatiamento/limpeza (painel esquerdo), preview isométrico tático com loop
+  modes/Flip X/Onion Skin/zoom pixelado + aba de folha original com grid
+  overlay (painel central), timeline de 24 quadros + inspetor de frame
+  (painel inferior).
+- **IPC Electron**: `forge:exportSheet` (PNG normalizado + `manifest.json`),
+  `forge:openImageDialog`, `forge:saveProject`/`forge:loadProject`,
+  `forge:openPath`. Suporta colar (Ctrl+V) e drag&drop de imagem na janela.
+
+### Pendências conhecidas do Sprite Forge
+
+- Export ainda não reabre pasta automaticamente após salvar (fácil de ligar
+  via `window.api.openPath`).
+- `.sforge.json` (salvar/carregar projeto completo) tem IPC pronto no main,
+  mas falta o botão/fluxo na UI do painel esquerdo.
+- Modo Ilhas funciona no motor mas a UI de configuração fina (`minIslandArea`,
+  `mergeDistance`) ainda não tem campos próprios no painel — hoje usa os
+  valores padrão.
+
 ## Já implementado nesta entrega
 
 - Boilerplate Electron + `electron-vite` + React + TypeScript + Tailwind, com componentes

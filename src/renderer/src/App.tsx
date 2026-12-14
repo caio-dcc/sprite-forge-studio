@@ -6,9 +6,11 @@ import { Estruturas } from '@renderer/pages/Estruturas'
 import { Npcs } from '@renderer/pages/Npcs'
 import { Itens } from '@renderer/pages/Itens'
 import { Skills } from '@renderer/pages/Skills'
+import { ForgeWorkspace } from '@renderer/components/forge/ForgeWorkspace'
 import type { CategoryKey } from '@renderer/lib/categories'
 
 const PAGES: Record<CategoryKey, () => JSX.Element> = {
+  forge: ForgeWorkspace,
   personagens: Personagens,
   estruturas: Estruturas,
   npcs: Npcs,
@@ -17,7 +19,7 @@ const PAGES: Record<CategoryKey, () => JSX.Element> = {
 }
 
 export default function App(): JSX.Element {
-  const [active, setActive] = useState<CategoryKey>('personagens')
+  const [active, setActive] = useState<CategoryKey>('forge')
   const [loading, setLoading] = useState(true)
   const [fading, setFading] = useState(false)
 

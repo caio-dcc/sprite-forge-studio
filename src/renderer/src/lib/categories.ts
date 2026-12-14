@@ -1,4 +1,5 @@
 export const CATEGORIES = [
+  { key: 'forge', label: 'Sprite Forge' },
   { key: 'personagens', label: 'Personagens' },
   { key: 'estruturas', label: 'Estruturas' },
   { key: 'npcs', label: 'NPCs' },
