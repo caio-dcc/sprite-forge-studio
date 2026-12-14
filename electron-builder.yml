@@ -1,0 +1,26 @@
+appId: com.marksolucoes.spriteforge
+productName: Sprite Forge Studio
+directories:
+  buildResources: build
+files:
+  - out/**/*
+extraResources:
+  - from: public/assets-json
+    to: assets-json
+asarUnpack:
+  - public/assets-json/**/*
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.png
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+mac:
+  target: dmg
+  icon: build/icon.png
+linux:
+  target: AppImage
+  icon: build/icon.png
